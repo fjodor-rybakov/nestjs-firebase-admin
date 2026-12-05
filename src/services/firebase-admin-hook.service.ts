@@ -1,6 +1,6 @@
 import { BeforeApplicationShutdown, Inject, Injectable } from '@nestjs/common';
 import { deleteApp, getApp } from 'firebase-admin/app';
-import { FIREBASE_ADMIN_APP_NAME } from '../constants/firebase-admin-app-name.constant';
+import { FIREBASE_ADMIN_APP_NAME } from '../constants/firebase-admin-app-name.constant.js';
 
 @Injectable()
 export class FirebaseAdminHookService implements BeforeApplicationShutdown {

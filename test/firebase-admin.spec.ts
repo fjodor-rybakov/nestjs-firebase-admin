@@ -1,11 +1,11 @@
 import { Injectable, Module } from '@nestjs/common';
-import {
-  constructFirebaseAppName,
-  FirebaseAdminModule,
-  InjectFirebaseAdminApp,
-} from '../src';
 import { NestFactory } from '@nestjs/core';
-import { App } from 'firebase-admin/app';
+import type { App } from 'firebase-admin/app';
+import { FirebaseAdminModule } from '../src/firebase-admin.module.js';
+import {
+  InjectFirebaseAdminApp,
+  constructFirebaseAppName,
+} from '../src/index.js';
 
 describe('Firebase admin', () => {
   it('should create FirebaseAdminModule and export default firebase app', async () => {

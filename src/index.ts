@@ -1,10 +1,10 @@
-import { InjectFirebaseAdminApp } from './decorators/inject-firebase-admin-app.decorator';
+import { InjectFirebaseAdminApp } from './decorators/inject-firebase-admin-app.decorator.js';
+import { ModuleOptions } from './firebase-admin.module-definition.js';
 import {
   ExtraModuleOptions,
   FirebaseAdminModule,
-} from './firebase-admin.module';
-import { ModuleOptions } from './firebase-admin.module-definition';
-import { constructFirebaseAppName } from './utils/construct-firebase-app-name';
+} from './firebase-admin.module.js';
+import { constructFirebaseAppName } from './utils/construct-firebase-app-name.js';
 
 // Modules
 export { FirebaseAdminModule };

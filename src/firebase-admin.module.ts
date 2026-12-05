@@ -1,12 +1,12 @@
+import { DynamicModule, Provider } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import {
   FIREBASE_ADMIN_ASYNC_OPTIONS_TYPE,
   FIREBASE_ADMIN_OPTIONS_TYPE,
   FirebaseAdminCoreModule,
-} from './firebase-admin.module-definition';
-import { DynamicModule, Module } from '@nestjs/common';
-import { constructFirebaseAppName } from './utils/construct-firebase-app-name';
-import { Provider } from '@nestjs/common/interfaces/modules/provider.interface';
-import { constructCoreFirebaseAppName } from './utils/construct-core-firebase-app-name';
+} from './firebase-admin.module-definition.js';
+import { constructCoreFirebaseAppName } from './utils/construct-core-firebase-app-name.js';
+import { constructFirebaseAppName } from './utils/construct-firebase-app-name.js';
 
 export type ExtraModuleOptions = {
   isGlobal?: boolean;
@@ -53,7 +53,9 @@ export class FirebaseAdminModule {
     };
   }
 
-  private static createProviders(appNames: string[] = []): Provider[] {
+  private static createProviders(
+    appNames: (string | undefined)[] = [],
+  ): Provider[] {
     if (appNames.length === 0) {
       const providerKey = constructFirebaseAppName();
 
